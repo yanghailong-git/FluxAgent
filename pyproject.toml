@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluxagent"
+version = "0.1.0"
+description = "Build Python agents with typed tools, explicit conversation history and bounded model calls."
+keywords = ["agents", "tool-calling", "deepseek", "asyncio"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx>=0.27,<1",
+    "pydantic>=2.10,<3",
+    "python-dotenv>=1,<2",
+]
+
+[project.scripts]
+fluxagent = "fluxagent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fluxagent", "fluxagent.*"]
